@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login">
+    <h2>Giriş</h2>
+
+    <input type="text" id="username" placeholder="İstifadəçi adı">
+    <input type="password" id="password" placeholder="Şifrə">
+
+    <button onclick="login()">Daxil ol</button>
+
+    <p id="loginResult"></p>
+</section>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "admin" && pass === "1234") {
+        document.getElementById("loginResult").innerHTML = "✅ Giriş uğurlu";
+    } else {
+        document.getElementById("loginResult").innerHTML = "❌ Yanlış məlumat";
+    }
+}
+</script>
+
+</body>
+</html>

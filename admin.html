@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login">
+    <h2>Admin Panel</h2>
+
+    <input type="text" id="code" placeholder="Tracking kodu">
+    <input type="text" id="status" placeholder="Status (yoldadır / çatdırılıb)">
+
+    <button onclick="addPackage()">Əlavə et</button>
+
+    <p id="adminResult"></p>
+</section>
+
+<script>
+let packages = JSON.parse(localStorage.getItem("packages")) || {};
+
+function addPackage() {
+    let code = document.getElementById("code").value.toUpperCase();
+    let status = document.getElementById("status").value;
+
+    packages[code] = status;
+
+    localStorage.setItem("packages", JSON.stringify(packages));
+
+    document.getElementById("adminResult").innerHTML = "✅ Əlavə olundu: " + code;
+}
+
+function addPackage() {
+    let code = document.getElementById("code").value.toUpperCase();
+    let status = document.getElementById("status").value;
+
+    packages[code] = status;
+
+    document.getElementById("adminResult").innerHTML = "✅ Əlavə olundu: " + code;
+}
+</script>
+
+</body>
+</html>
